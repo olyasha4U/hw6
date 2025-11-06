@@ -12,3 +12,24 @@
 #     print(number)
 # except:
 #     print("Ви ввели не число")
+
+class FileMissingError(Exception):
+    def __str__(self):
+        return "Файл за вказаним шляхом не існує!"
+
+def read_file(path):
+    try:
+        with open(path, "r", encoding="utf-8") as file:
+            content = file.read()
+            print("Вміст файлу:")
+            print(content)
+    except FileNotFoundError:
+
+        raise FileMissingError
+
+path = input(r"Введіть шлях до файлу: ")
+
+try:
+    read_file(path)
+except FileMissingError as e:
+    print(e)
